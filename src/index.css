@@ -1,0 +1,97 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Remove tap highlight and text-selection flicker on touch */
+* {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* Re-enable text selection only where it makes sense */
+input, textarea, [contenteditable] {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  /* Stop iOS rubber-band scrolling from dragging the whole app around. */
+  overscroll-behavior: none;
+  position: fixed;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Navy fills the sliver outside the 480px max-width on wide screens */
+body {
+  background: #1A3C5E;
+}
+
+#root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Design tokens ──────────────────────────────────────────── */
+:root {
+  --color-navy:           #1A3C5E;
+  --color-blue:           #185FA5;
+  --color-gold:           #F5A623;
+  --color-green:          #4CAF50;
+  --color-coral:          #FF6B6B;
+  --color-bg:             #F8F9FA;
+  --color-card:           #FFFFFF;
+  --color-text:           #1A1A1A;
+  --color-text-secondary: #666666;
+}
+
+/* ── Animations ─────────────────────────────────────────────── */
+@keyframes streakBounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  30%       { transform: translateY(-4px) rotate(-8deg); }
+  65%       { transform: translateY(-2px) rotate(5deg); }
+}
+
+@keyframes xpPop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+
+@keyframes civBounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+@keyframes civWaveRotate {
+  0%, 100% { transform: rotate(-20deg); }
+  50%      { transform: rotate(20deg); }
+}
+
+@keyframes civWiggle {
+  0%        { transform: rotate(0deg); }
+  10%       { transform: rotate(-8deg); }
+  20%       { transform: rotate(8deg); }
+  30%       { transform: rotate(-8deg); }
+  40%       { transform: rotate(8deg); }
+  50%       { transform: rotate(-8deg); }
+  60%       { transform: rotate(8deg); }
+  70%, 100% { transform: rotate(0deg); }
+}
+
+@keyframes civHeadShake {
+  0%        { transform: translateX(0); }
+  10%       { transform: translateX(-6px); }
+  20%       { transform: translateX(6px); }
+  30%       { transform: translateX(-6px); }
+  40%       { transform: translateX(6px); }
+  50%       { transform: translateX(-6px); }
+  60%       { transform: translateX(6px); }
+  70%, 100% { transform: translateX(0); }
+}

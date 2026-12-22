@@ -1,0 +1,45 @@
+{
+  "_note": "RATIFIED by owner 2026-08-13 (D-026). Supersedes the unratified H1 draft, which was auto-seeded from whatever domains the content already cited. Buckets are matched on registrable domain; subdomains of a listed domain pass. tier1 and tier2 BOTH pass the linter — the split is editorial guidance for whoever picks a source, not an enforced rule. 'denied' fails the build.",
+
+  "_tier1_means": "Sources whose job is to report facts or publish a primary record: straight-news desks and nonpartisan government/statistical bodies. A tier-1 citation needs no framing — the card can cite it as 'what happened' or 'what the official number is'.",
+
+  "_tier2_means": "Sources with genuine expertise or an declared viewpoint: specialist analysis, research organizations, think tanks, and outlets that mix reporting with commentary. Legitimate and often the BEST source for presenting an argument at its strongest — but the card should make clear whose view it is, never present it as neutral narration.",
+
+  "_denied_means": "Never cite. Currently one entry: fact-checking organizations publish a VERDICT, and this app's design (ARCHITECTURE 5.1.3, the no-tell rule) is to hand the reader raw material and let them reach their own conclusion. This is a fit judgment, not a quality judgment — FactCheck.org is a well-regarded nonpartisan operation.",
+
+  "_verification_warning": "The domain check cannot tell a news report from an opinion column on the same site — that stays a human-review job. It also could not tell a real URL from an invented one; `content:lint:resolve` (D-027) now closes that second hole by asking each server, but only where the server answers honestly. The two lists below are DIFFERENT failure modes and were measured on 2026-08-13; hosts change their minds, so re-measure rather than trusting these.",
+
+  "_not_agent_readable": "Article BODY cannot be fetched by an agent, so an agent cannot confirm the source actually supports the card's claims. A human must open and read these before merge. Measured: apnews.com, thehill.com, cbo.gov all refuse. (Being unreadable does NOT imply unverifiable — apnews.com answers the resolve check correctly.)",
+
+  "_resolve_check_blind": "Hosts where D-027's resolve check CANNOT prove a URL is absent, so a fabricated link passes silently. Two causes: (a) refuses automated requests with 403 — stateline.org, thehill.com, migrationpolicy.org; (b) soft-404, i.e. returns HTTP 200 with a not-found page — scotusblog.com, measured directly with a nonsense path. Citations on these hosts need a human to open the link. NOTE: this is not stable. Two runs of scripts/content/measure-resolve.mjs a few hours apart disagreed about stateline.org and migrationpolicy.org (404 in one, 403 in the other), so a host can drift in and out of this list — re-run the harness rather than trusting the names here.",
+
+  "tier1": [
+    "apnews.com",
+    "npr.org",
+    "pbs.org",
+    "csmonitor.com",
+    "stateline.org",
+    "constitutioncenter.org",
+    "cbo.gov",
+    "gao.gov",
+    "census.gov",
+    "bls.gov",
+    "congress.gov",
+    "supremecourt.gov"
+  ],
+
+  "tier2": [
+    "scotusblog.com",
+    "thehill.com",
+    "migrationpolicy.org",
+    "kff.org",
+    "pewresearch.org",
+    "ballotpedia.org",
+    "reason.com",
+    "thedispatch.com"
+  ],
+
+  "denied": [
+    "factcheck.org"
+  ]
+}
